@@ -21,7 +21,16 @@
   .logo span{background:linear-gradient(90deg,var(--em2),var(--cy));-webkit-background-clip:text;color:transparent}
   .tag{font-family:'Cairo';font-weight:700;font-size:22px;padding:10px 22px;border-radius:999px;
     border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.10);color:var(--em2)}
-  .hero{position:relative;display:flex;align-items:center;gap:30px;margin-top:40px}
+  .tb{display:flex;align-items:center;direction:ltr}
+  .tb img{height:64px;width:auto;display:block}
+  .tb img + .tb-word{display:none}
+  .tb-word{display:flex;align-items:center;gap:10px;font-family:'Cairo';font-weight:900;font-size:36px;color:#fff;
+    padding:8px 22px 8px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+  .tb-word b span{color:#f59e0b}
+  .tb-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;
+    background:linear-gradient(135deg,#f59e0b,#ef4444)}
+  .tag2{position:relative;display:inline-block;margin-top:34px}
+  .hero{position:relative;display:flex;align-items:center;gap:30px;margin-top:36px}
   .hero-text{flex:1}
   .kicker{font-family:'Cairo';font-weight:700;font-size:28px;color:var(--cy);margin-bottom:12px}
   h1{font-family:'Cairo';font-weight:900;font-size:76px;line-height:1.22}
@@ -58,12 +67,16 @@
 
   <div class="top">
     <div class="logo">Digi<span>TN</span></div>
-    <div class="tag">🇹🇳 يا شباب تونس</div>
+    <!-- TuniBoost logo: put the real file at ai-announcement/tuniboost-logo.png; the text wordmark shows until then -->
+    <div class="tb">
+      <img src="tuniboost-logo.png" alt="TuniBoost" onerror="this.remove()">
+      <div class="tb-word"><span class="tb-ic">⚡</span><b style="font-weight:900">Tuni<span>Boost</span></b></div>
+    </div>
   </div>
 
   <div class="hero">
     <div class="hero-text">
-      <div class="kicker">🤖 الذكاء الاصطناعي</div>
+      <div class="kicker">🤖 الذكاء الاصطناعي <span class="tag" style="margin-inline-start:14px;font-size:20px;padding:6px 16px">🇹🇳 يا شباب تونس</span></div>
       <h1>ما عادش المستقبل…<br><span class="grad">ولّى الحاضر!</span></h1>
       <p class="sub">استعملو باش <b>تتقدّم في خدمتك</b><br>وتسبق برشا ناس غدوة 🚀</p>
     </div>
