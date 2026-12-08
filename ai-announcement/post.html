@@ -4,53 +4,46 @@
 <meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=block" rel="stylesheet">
 <style>
-  :root{--bg:#05070f;--bg2:#0a0f1f;--em:#10b981;--em2:#34d399;--cy:#22d3ee;--text:#e8edf7;--muted:#8b96b0}
+  :root{--navy:#0a285e;--navy2:#13397f;--or:#fe8318;--or2:#ff9d45;--peach:#fde6d3;--bg:#ffffff;--muted:#5b6b88}
   *{margin:0;padding:0;box-sizing:border-box}
-  body{width:1080px;height:1350px;background:var(--bg);font-family:'Tajawal',sans-serif;color:var(--text);overflow:hidden}
-  .card{position:relative;width:1080px;height:1350px;padding:64px 72px;overflow:hidden;
+  body{width:1080px;height:1350px;background:#fff;font-family:'Tajawal',sans-serif;color:var(--navy);overflow:hidden}
+  .card{position:relative;width:1080px;height:1350px;padding:64px 72px;overflow:hidden;background:#fff}
+  .grid{position:absolute;inset:0;pointer-events:none;
     background:
-      radial-gradient(700px 520px at 85% 8%, rgba(34,211,238,.20), transparent 60%),
-      radial-gradient(760px 600px at 5% 55%, rgba(16,185,129,.18), transparent 60%),
-      linear-gradient(180deg,var(--bg2),var(--bg));}
-  .grid{position:absolute;inset:0;background-image:
-      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-      background-size:54px 54px;mask-image:radial-gradient(circle at 50% 30%,#000 30%,transparent 75%)}
+      radial-gradient(circle at 0 0, var(--peach) 0 170px, transparent 171px),
+      radial-gradient(circle at 100% 46%, #fff1e5 0 150px, transparent 151px),
+      radial-gradient(circle at 104% 2%, #fff1e5 0 120px, transparent 121px);}
   .top{position:relative;display:flex;justify-content:space-between;align-items:center}
-  .logo{font-family:'Cairo';font-weight:900;font-size:40px;letter-spacing:.5px;direction:ltr}
-  .logo span{background:linear-gradient(90deg,var(--em2),var(--cy));-webkit-background-clip:text;color:transparent}
+  .logo{font-family:'Cairo';font-weight:900;font-size:40px;letter-spacing:.5px;direction:ltr;color:var(--navy)}
+  .logo span{color:var(--or)}
+  .tb{direction:ltr}
+  .tb img{height:92px;width:auto;display:block}
   .tag{font-family:'Cairo';font-weight:700;font-size:22px;padding:10px 22px;border-radius:999px;
-    border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.10);color:var(--em2)}
-  .tb{background:#fff;padding:12px 24px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35);direction:ltr}
-  .tb img{height:76px;width:auto;display:block}
-  .tag2{position:relative;display:inline-block;margin-top:34px}
+    background:var(--navy);color:#fff}
   .hero{position:relative;display:flex;align-items:center;gap:30px;margin-top:18px}
   .hero-text{flex:1}
-  .kicker{font-family:'Cairo';font-weight:700;font-size:28px;color:var(--cy);margin-bottom:12px}
-  h1{font-family:'Cairo';font-weight:900;font-size:76px;line-height:1.22}
-  h1 .grad{background:linear-gradient(90deg,var(--em2),var(--cy));-webkit-background-clip:text;color:transparent}
-  .sub{margin-top:18px;font-size:30px;line-height:1.6;color:#c8d1e4;font-weight:500}
-  .sub b{color:#fff;font-weight:800}
+  .kicker{font-family:'Cairo';font-weight:800;font-size:28px;color:var(--or);margin-bottom:12px}
+  h1{font-family:'Cairo';font-weight:900;font-size:76px;line-height:1.22;color:var(--navy)}
+  h1 .grad{display:inline-block;color:#fff;background:var(--or);padding:0 26px 6px;border-radius:24px;margin-top:10px;
+    box-shadow:0 12px 30px rgba(254,131,24,.35)}
+  .sub{margin-top:22px;font-size:30px;line-height:1.6;color:var(--muted);font-weight:500}
+  .sub b{color:var(--navy);font-weight:800}
   .orb{width:330px;height:330px;flex:none;position:relative}
-  .orb svg{width:100%;height:100%;filter:drop-shadow(0 0 40px rgba(34,211,238,.45))}
-  .benefits{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
-  .b{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:22px;
-    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
-    border:1px solid rgba(255,255,255,.09)}
-  .ic{width:64px;height:64px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:32px;
-    background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(34,211,238,.18));border:1px solid rgba(52,211,153,.35)}
-  .b h3{font-family:'Cairo';font-weight:800;font-size:27px;line-height:1.25}
+  .orb svg{width:100%;height:100%;filter:drop-shadow(0 18px 30px rgba(10,40,94,.25))}
+  .benefits{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+  .b{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:22px;background:#fff;
+    border:2.5px solid var(--navy);box-shadow:0 8px 22px rgba(10,40,94,.08)}
+  .ic{width:64px;height:64px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:32px;background:#fff1e5;border:2px solid var(--or)}
+  .b h3{font-family:'Cairo';font-weight:800;font-size:27px;line-height:1.25;color:var(--navy)}
   .b p{font-size:21px;color:var(--muted);margin-top:4px;font-weight:500}
-  .quote{position:relative;margin-top:40px;padding:28px 34px;border-radius:24px;text-align:center;
-    background:rgba(16,185,129,.08);border:1px dashed rgba(52,211,153,.5)}
-  .quote p{font-family:'Cairo';font-weight:800;font-size:33px;line-height:1.5}
-  .quote .hl{color:var(--em2)}
+  .quote{position:relative;margin-top:36px;padding:26px 34px;border-radius:24px;text-align:center;background:var(--navy)}
+  .quote p{font-family:'Cairo';font-weight:800;font-size:33px;line-height:1.5;color:#fff}
+  .quote .hl{color:var(--or2)}
   .cta{position:absolute;left:72px;right:72px;bottom:60px;display:flex;align-items:center;justify-content:space-between;
-    padding:26px 34px;border-radius:26px;background:linear-gradient(90deg,var(--em),#0ea5b7);
-    box-shadow:0 20px 60px rgba(16,185,129,.35)}
-  .cta .l{font-family:'Cairo';font-weight:900;font-size:34px;color:#04130d;line-height:1.3}
-  .cta .l small{display:block;font-family:'Tajawal';font-weight:700;font-size:23px;color:#06261b;opacity:.9}
-  .wa{display:flex;align-items:center;gap:12px;background:#04130d;color:#fff;padding:16px 26px;border-radius:999px;
+    padding:26px 34px;border-radius:26px;background:linear-gradient(90deg,var(--or),var(--or2));box-shadow:0 20px 50px rgba(254,131,24,.35)}
+  .cta .l{font-family:'Cairo';font-weight:900;font-size:34px;color:#fff;line-height:1.3}
+  .cta .l small{display:block;font-family:'Tajawal';font-weight:700;font-size:23px;color:#fff;opacity:.95}
+  .wa{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:16px 26px;border-radius:999px;
     font-family:'Cairo';font-weight:800;font-size:26px;white-space:nowrap}
   .wa svg{width:34px;height:34px}
 </style>
@@ -61,13 +54,13 @@
 
   <div class="top">
     <div class="logo">Digi<span>TN</span></div>
-    <!-- TuniBoost Academy logo (original artwork, original colors: orange #fe8318, navy #0a285e) -->
-    <div class="tb"><img src="tuniboost-logo.png" alt="TuniBoost Academy"></div>
+    <!-- TuniBoost Academy logo (original artwork without ACADEMY; colors: orange #fe8318, navy #0a285e) -->
+    <div class="tb"><img src="tuniboost-logo-noacademy.png" alt="TuniBoost"></div>
   </div>
 
   <div class="hero">
     <div class="hero-text">
-      <div class="kicker">🤖 الذكاء الاصطناعي <span class="tag" style="margin-inline-start:14px;font-size:20px;padding:6px 16px">🇹🇳 يا شباب تونس</span></div>
+      <div class="kicker">🤖 الذكاء الاصطناعي <span class="tag" style="margin-inline-start:14px;font-size:20px;padding:6px 16px;vertical-align:middle">🇹🇳 يا شباب تونس</span></div>
       <h1>ما عادش المستقبل…<br><span class="grad">ولّى الحاضر!</span></h1>
       <p class="sub">استعملو باش <b>تتقدّم في خدمتك</b><br>وتسبق برشا ناس غدوة 🚀</p>
     </div>
@@ -75,10 +68,10 @@
       <svg viewBox="0 0 200 200">
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/>
+            <stop offset="0" stop-color="#fe8318"/><stop offset="1" stop-color="#ff9d45"/>
           </linearGradient>
           <radialGradient id="r" cx=".5" cy=".5" r=".5">
-            <stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+            <stop offset="0" stop-color="#fe8318" stop-opacity=".18"/><stop offset="1" stop-color="#fe8318" stop-opacity="0"/>
           </radialGradient>
         </defs>
         <circle cx="100" cy="100" r="98" fill="url(#r)"/>
@@ -90,13 +83,13 @@
           <path d="M80 56V38H62"/><path d="M120 56V38h18"/><path d="M80 144v18H62"/><path d="M120 144v18h18"/>
           <path d="M56 80H40V64"/><path d="M144 80h16V64"/><path d="M56 120H40v16"/><path d="M144 120h16v16"/>
         </g>
-        <g fill="#34d399">
+        <g fill="#0a285e">
           <circle cx="100" cy="22" r="4"/><circle cx="100" cy="178" r="4"/><circle cx="22" cy="100" r="4"/><circle cx="178" cy="100" r="4"/>
           <circle cx="62" cy="38" r="3.5"/><circle cx="138" cy="38" r="3.5"/><circle cx="62" cy="162" r="3.5"/><circle cx="138" cy="162" r="3.5"/>
           <circle cx="40" cy="64" r="3.5"/><circle cx="160" cy="64" r="3.5"/><circle cx="40" cy="136" r="3.5"/><circle cx="160" cy="136" r="3.5"/>
         </g>
         <!-- chip -->
-        <rect x="56" y="56" width="88" height="88" rx="18" fill="#0a0f1f" stroke="url(#g)" stroke-width="3"/>
+        <rect x="56" y="56" width="88" height="88" rx="18" fill="#0a285e" stroke="url(#g)" stroke-width="3"/>
         <rect x="68" y="68" width="64" height="64" rx="12" fill="url(#g)" opacity=".12"/>
         <text x="100" y="114" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="40" fill="url(#g)">AI</text>
       </svg>
