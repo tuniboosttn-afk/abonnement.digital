@@ -46,6 +46,25 @@
   .wa{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:16px 26px;border-radius:999px;
     font-family:'Cairo';font-weight:800;font-size:26px;white-space:nowrap}
   .wa svg{width:34px;height:34px}
+  /* ---- Story format (1080x1920). Top/bottom ~250px kept clear for Instagram/Facebook UI ---- */
+  body.story,.story .card{height:1920px}
+  .story .card{padding:200px 72px 0}
+  .story .grid{background:
+      radial-gradient(circle at 0 0, var(--peach) 0 220px, transparent 221px),
+      radial-gradient(circle at 100% 40%, #fff1e5 0 170px, transparent 171px),
+      radial-gradient(circle at 0 78%, #fff1e5 0 150px, transparent 151px),
+      radial-gradient(circle at 104% 2%, #fff1e5 0 140px, transparent 141px);}
+  .story .top{justify-content:center}
+  .story .logo{display:none}
+  .story .tb img{height:100px}
+  .story .hero{flex-direction:column-reverse;text-align:center;gap:6px;margin-top:20px}
+  .story .orb{width:270px;height:270px}
+  .story .kicker{display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
+  .story h1{font-size:82px}
+  .story .sub{font-size:32px}
+  .story .benefits{margin-top:44px}
+  .story .quote{margin-top:30px}
+  .story .cta{bottom:250px}
 </style>
 </head>
 <body>
@@ -141,6 +160,7 @@ function renderPost(d){
   document.getElementById('benefits').innerHTML=(d.benefits||[]).slice(0,4).map(b=>
     `<div class="b"><div class="ic">${b.icon}</div><div><h3>${b.title}</h3><p>${b.text}</p></div></div>`).join('');
 }
+if (window.FORMAT==='story') document.body.classList.add('story');
 renderPost(window.POST);
 </script>
 </body>

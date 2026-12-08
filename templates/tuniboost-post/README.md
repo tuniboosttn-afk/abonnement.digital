@@ -44,5 +44,10 @@
    node render.js posts/YYYY-MM-DD-topic.json
    ```
    الصورة تتحفظ حذا ملف JSON بنفس الاسم (`.png`).
+4. **نسخة ستوري** (1080×1920) بنفس المحتوى:
+   ```bash
+   node render.js posts/YYYY-MM-DD-topic.json --story
+   ```
+   تتحفظ باسم `...-story.png`. العناصر في الستوري مرتّبة في الوسط، واسم الشريك ما يظهرش، والـ 250px فوق ولوطة متروكين فارغين باش ما يتغطّاوش بأزرار إنستغرام وفيسبوك.
 
 تحتاج Node.js و Playwright (`npm i playwright` ثم `npx playwright install chromium`) وإنترنت باش تتحمّل خطوط Google.
